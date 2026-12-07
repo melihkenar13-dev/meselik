@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meşelik · ESOGÜ öğrencileri için kampüs asistanı</title>
+<meta name="description" content="Meşelik: ESOGÜ öğrencileri için ders programı, yoklama, notlar, sınav geri sayımı, yemekhane menüsü ve yerleşkene özel hava durumu tek uygulamada. App Store'da ücretsiz.">
+<meta name="theme-color" content="#3d49c9">
+<meta property="og:title" content="Meşelik · ESOGÜ öğrencileri için kampüs asistanı">
+<meta property="og:description" content="Ders programı, yoklama, notlar, sınav modu, yemekhane ve hava durumu tek uygulamada. Ücretsiz, reklamsız.">
+<meta property="og:image" content="img/ikon.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/ikon.png">
+<link rel="apple-touch-icon" href="img/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --ind:#3d49c9;--ind2:#232a8a;--mor:#7c4dff;--gold:#f5b73d;
+  --bg:light-dark(#ffffff,#0e1026);--ink:light-dark(#151838,#eceefe);--soft:light-dark(#555b80,#b3b8de);
+  --tint:light-dark(#f2f3fd,#161a3b);--line:light-dark(#e3e5f6,#272b57);--kart:light-dark(#ffffff,#141836)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Onest",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.02em}
+h3{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(56px,8vw,120px)}
+.etiket{display:inline-flex;align-items:center;gap:8px;font:600 14px "Onest",sans-serif;letter-spacing:.02em;
+  padding:6px 14px;border-radius:99px;background:color-mix(in srgb,var(--ind) 12%,transparent);color:var(--ind)}
+@media (prefers-color-scheme:dark){.etiket{color:#aab2ff}}
+
+/* üst menü */
+nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:66px}
+.marka{display:flex;align-items:center;gap:10px;font:800 21px "Sora",sans-serif;text-decoration:none}
+.marka img{width:36px;height:36px;border-radius:10px;box-shadow:0 4px 12px rgba(61,73,201,.3)}
+nav .baglar{display:flex;gap:26px;margin-inline-start:auto}
+nav .baglar a{text-decoration:none;font-weight:500;color:var(--soft)}
+nav .baglar a:hover{color:var(--ink)}
+nav .kucuk{padding:9px 16px;min-height:0;border-radius:12px;font-size:15px}
+@media (max-width:760px){nav .baglar{display:none}nav .kucuk{margin-inline-start:auto}}
+
+/* App Store düğmesi */
+.indir{display:inline-flex;align-items:center;gap:12px;background:#0b0c1a;color:#fff;text-decoration:none;
+  border-radius:16px;padding:12px 22px 12px 18px;min-height:60px;border:1px solid rgba(255,255,255,.18);
+  transition:transform .2s,box-shadow .2s;box-shadow:0 10px 30px rgba(11,12,26,.25)}
+.indir:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(11,12,26,.35)}
+.indir:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.indir svg{width:28px;height:28px;flex:none}
+.indir small{display:block;font-size:11.5px;opacity:.8;line-height:1.1}
+.indir b{display:block;font:700 20px "Sora",sans-serif;line-height:1.15}
+nav .indir svg{width:18px;height:18px}
+
+/* giriş */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(1200px 600px at 85% 10%,rgba(124,77,255,.55),transparent 60%),
+             radial-gradient(900px 500px at 0% 100%,rgba(245,183,61,.18),transparent 60%),
+             linear-gradient(160deg,#4652d6 0%,#2a3196 55%,#1b1f6b 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:clamp(48px,7vw,96px) 0}
+.hero .yazi{padding-bottom:clamp(48px,7vw,96px);display:grid;gap:24px;align-content:center}
+.hero .etiket{background:rgba(255,255,255,.14);color:#fff;justify-self:start}
+.hero .etiket i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,183,61,.25)}
+.hero h1 span{background:linear-gradient(90deg,#ffd47a,#ffb3c7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .alt{font-size:clamp(18px,1.6vw,20px);opacity:.9;max-width:32em}
+.hero .not{font-size:14px;opacity:.75;display:flex;gap:14px;flex-wrap:wrap}
+.sahne{position:relative;height:clamp(440px,50vw,620px)}
+.tel{position:absolute;bottom:-60px;height:auto;width:clamp(170px,19vw,250px);filter:drop-shadow(0 30px 40px rgba(5,8,40,.45))}
+.tel.a{left:2%;transform:rotate(-9deg);bottom:-110px}
+.tel.b{left:50%;translate:-50% 0;z-index:2;width:clamp(200px,22vw,290px)}
+.tel.c{right:2%;transform:rotate(9deg);bottom:-110px}
+@media (prefers-reduced-motion:no-preference){
+  .tel{animation:yuksel 1s cubic-bezier(.2,.8,.2,1) both}.tel.a{animation-delay:.15s}.tel.c{animation-delay:.3s}
+  @keyframes yuksel{from{opacity:0;margin-bottom:-60px}to{opacity:1;margin-bottom:0}}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .yazi{padding-bottom:0;text-align:center;justify-items:center}
+  .hero .etiket{justify-self:center}.hero .not{justify-content:center}.sahne{height:min(86vw,540px)}
+  .tel{width:min(34vw,220px)}.tel.b{width:min(42vw,260px)}.tel.a,.tel.c{bottom:-100px}}
+
+/* öne çıkanlar şeridi */
+.serit{border-bottom:1px solid var(--line)}
+.serit ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.serit li{display:flex;align-items:center;gap:12px;font-weight:600}
+.serit li span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--tint);font-size:20px;flex:none}
+@media (max-width:860px){.serit ul{grid-template-columns:repeat(2,1fr)}}
+
+/* özellikler */
+.giris2 .etiket,.saat .etiket{justify-self:start}
+.giris2{max-width:44em;display:grid;gap:16px;margin-bottom:clamp(24px,4vw,48px)}
+.giris2 p{color:var(--soft);font-size:19px}
+.ozellik{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.ozellik + .ozellik{border-top:1px solid var(--line)}
+.ozellik:nth-of-type(even) .gorsel{order:2}
+.gorsel{position:relative;display:flex;justify-content:center;border-radius:36px;padding:clamp(28px,4vw,48px) 16px 0;overflow:hidden;height:clamp(420px,46vw,560px)}
+.gorsel::before{content:"";position:absolute;inset:0;background:var(--renk);opacity:.95}
+.gorsel img{position:relative;width:min(300px,68%);height:auto;align-self:flex-start;filter:drop-shadow(0 24px 30px rgba(5,8,40,.35))}
+.ozellik .metin{display:grid;gap:18px;align-content:center}
+.ozellik .metin > p{color:var(--soft);font-size:18px}
+.ozellik ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.ozellik li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.ozellik li::before{content:"✓";display:grid;place-items:center;width:24px;height:24px;margin-top:2px;border-radius:50%;
+  background:color-mix(in srgb,var(--vurgu) 16%,transparent);color:var(--vurgu);font-weight:800;font-size:13px}
+.ozellik .ust{font:700 14px "Onest",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--vurgu)}
+@media (max-width:860px){.ozellik{grid-template-columns:1fr}.ozellik:nth-of-type(even) .gorsel{order:0}}
+
+/* saat */
+.saat{background:var(--tint)}
+.saat .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.saat img{height:auto;width:clamp(180px,22vw,240px);border-radius:46px;box-shadow:0 0 0 10px #1a1a1e,0 0 0 12px #3a3a40,0 30px 60px rgba(0,0,0,.3);margin:12px}
+.saat .metin{display:grid;gap:16px;max-width:36em}.saat .metin p{color:var(--soft);font-size:18px}
+@media (max-width:760px){.saat .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}}
+
+/* gizlilik */
+.gizli{background:linear-gradient(160deg,#1b1f6b,#2a3196);color:#fff}
+.gizli .wrap{display:grid;gap:40px}
+.gizli h2{max-width:16em}
+.gizli dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gizli dl div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px}
+.gizli dt{font:700 19px "Sora",sans-serif;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.gizli dd{margin:0;opacity:.85}
+.gizli a{color:var(--gold)}
+@media (max-width:860px){.gizli dl{grid-template-columns:1fr}}
+
+/* hakkında */
+.hakkinda .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,64px);align-items:center;max-width:980px}
+.hakkinda .yaprak{height:auto;width:clamp(110px,14vw,160px);border-radius:32px;box-shadow:0 20px 50px rgba(61,73,201,.35)}
+.hakkinda .metin{display:grid;gap:14px}.hakkinda .metin p{color:var(--soft);font-size:18px}
+@media (max-width:700px){.hakkinda .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}}
+
+/* sorular */
+.sorular{background:var(--tint)}
+.sorular .wrap{max-width:860px;display:grid;gap:28px}
+details{background:var(--kart);border:1px solid var(--line);border-radius:18px;padding:4px 22px}
+details + details{margin-top:12px}
+summary{cursor:pointer;font:600 18px "Onest",sans-serif;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--ind);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--soft)}
+
+/* son çağrı */
+.son{text-align:center}
+.son .wrap{display:grid;gap:22px;justify-items:center}
+.son img{height:auto;width:96px;border-radius:24px;box-shadow:0 16px 40px rgba(61,73,201,.35)}
+.son p{color:var(--soft);font-size:19px;max-width:30em}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);font-size:15px}
+footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--soft)}
+
+.gorun{opacity:0;translate:0 30px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.8,.2,1)}
+.gorun.acik{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.gorun{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Ana menü">
+  <div class="wrap">
+    <a class="marka" href="#"><img src="img/ikon.png" alt="" width="36" height="36">Meşelik</a>
+    <div class="baglar">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#gizlilik">Gizlilik</a>
+      <a href="#sorular">Sorular</a>
+    </div>
+    <a class="indir kucuk" href="https://apps.apple.com/tr/app/me%C5%9Felik/id6837417999">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.67zM14.1 5.85c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+      İndir
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="yazi">
+      <span class="etiket"><i></i>ESOGÜ öğrencileri için · Ücretsiz</span>
+      <h1>Kampüs hayatın, <span>tek uygulamada.</span></h1>
+      <p class="alt">Ders programın, yoklaman, notların, sınav geri sayımın, yemekhane menüsü ve yerleşkene özel hava durumu. Bir öğrencinin öğrenciler için yaptığı ücretsiz kampüs asistanı.</p>
+      <div>
+        <a class="indir" href="https://apps.apple.com/tr/app/me%C5%9Felik/id6837417999">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.67zM14.1 5.85c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+          <span><small>App Store'dan</small><b>Hemen indir</b></span>
+        </a>
+      </div>
+      <p class="not"><span>iPhone · iPad · Apple Watch</span><span>Reklamsız</span><span>iOS 26 ve üzeri</span></p>
+    </div>
+    <div class="sahne" aria-hidden="true">
+      <img class="tel a" src="img/kampus.png" alt="" width="560" height="1118">
+      <img class="tel b" src="img/bugun.png" alt="" width="560" height="1118">
+      <img class="tel c" src="img/hava.png" alt="" width="560" height="1118">
+    </div>
+  </div>
+</header>
+
+<section class="serit" aria-label="Öne çıkanlar">
+  <div class="wrap">
+    <ul>
+      <li><span>🎓</span>ESOGÜ'ye özel</li>
+      <li><span>💸</span>Tamamen ücretsiz</li>
+      <li><span>🚫</span>Reklam yok</li>
+      <li><span>🔒</span>Verilerin sende</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="ozellikler" aria-labelledby="oz-baslik">
+  <div class="wrap">
+    <div class="giris2 gorun">
+      <span class="etiket">Özellikler</span>
+      <h2 id="oz-baslik">Okul gününün her parçası, bir dokunuş uzakta</h2>
+      <p>OBS'den tek dokunuşla aktar; derslerin, sınavların ve notların hazır gelsin. Gerisini Meşelik takip etsin.</p>
+    </div>
+
+    <article class="ozellik gorun" style="--renk:linear-gradient(160deg,#5b5fef,#8b5cf6);--vurgu:#5b5fef">
+      <div class="gorsel"><img src="img/kampus.png" alt="Meşelik Kampüs ekranı: hava, kart bakiyesi, şu anki ders ve yemekhane menüsü" width="560" height="1118" loading="lazy"></div>
+      <div class="metin">
+        <span class="ust">Kampüs</span>
+        <h3>Kampüs cebinde</h3>
+        <p>Uygulamayı açtığın an günün özeti karşında.</p>
+        <ul>
+          <li>Şu an hangi dersteysen, kaçta bittiği ve derslik</li>
+          <li>Günün yemekhane menüsü, kalorileri ve öğlen bildirimi</li>
+          <li>Yemek kartı bakiyen ve akademik takvim</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="ozellik gorun" style="--renk:linear-gradient(160deg,#f97352,#e0454b);--vurgu:#e0454b">
+      <div class="gorsel"><img src="img/bugun.png" alt="Meşelik Bugün ekranında sınav modu: finale kalan süre ve odak başlatma" width="560" height="1118" loading="lazy"></div>
+      <div class="metin">
+        <span class="ust">Sınav modu</span>
+        <h3>Sınavlara hazır ol</h3>
+        <p>Sınavına 14 gün kala uygulama sınav dönemine bürünür.</p>
+        <ul>
+          <li>Gün, saat ve kalan ders sayısıyla geri sayım</li>
+          <li>Tek dokunuşla o derse 25 dakikalık odak</li>
+          <li>Ödev ve sınavlar için istediğin kadar hatırlatıcı</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="ozellik gorun" style="--renk:linear-gradient(160deg,#1e2a78,#4f6bea);--vurgu:#4f6bea">
+      <div class="gorsel"><img src="img/hava.png" alt="Meşelik hava durumu ekranı: Meşelik, Bademlik ve Ali Numan Kıraç yerleşkeleri" width="560" height="1118" loading="lazy"></div>
+      <div class="metin">
+        <span class="ust">Hava durumu</span>
+        <h3>Yerleşkene özel hava</h3>
+        <p>Meşelik'te kar mı yağıyor, Bademlik'te rüzgâr mı var? Çıkmadan bak.</p>
+        <ul>
+          <li>Meşelik, Bademlik, Ali Numan Kıraç, Odunpazarı, Tepebaşı ve tüm ilçeler</li>
+          <li>Hissedilen sıcaklık, yağış, kar ve mevsim normali</li>
+          <li>24 saatlik ve 7 günlük tahmin</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="ozellik gorun" style="--renk:linear-gradient(160deg,#16a06b,#2bb3a3);--vurgu:#16a06b">
+      <div class="gorsel"><img src="img/notlar.png" alt="Meşelik Notlar ekranı: dönem ortalaması ve geçmek için gereken puanlar" width="560" height="1118" loading="lazy"></div>
+      <div class="metin">
+        <span class="ust">Notlar</span>
+        <h3>Notların hep elinde</h3>
+        <p>Finalden kaç alman gerektiğini artık hesap makinesiyle uğraşmadan gör.</p>
+        <ul>
+          <li>Vize, final, ödev ve kısa sınav ağırlıklarıyla dönem notu</li>
+          <li>Geçmek ve istediğin harf için gereken puan</li>
+          <li>ESOGÜ yönetmeliğine göre not sistemi, dönem ve genel ortalama</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="ozellik gorun" style="--renk:linear-gradient(160deg,#3b82f6,#5b5fef);--vurgu:#3b82f6">
+      <div class="gorsel"><img src="img/program.png" alt="Meşelik haftalık ders programı" width="560" height="1118" loading="lazy"></div>
+      <div class="metin">
+        <span class="ust">Ders programı ve yoklama</span>
+        <h3>Programın hazır, devamsızlığın kontrolde</h3>
+        <p>Programını OBS'den aktar, derse gittiğini tek dokunuşla işaretle.</p>
+        <ul>
+          <li>Haftalık, günlük ve dönemlik görünüm</li>
+          <li>Kilit ekranında ve Dinamik Ada'da derse geri sayım</li>
+          <li>Takvimden aktar ya da elle ekle</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="ozellik gorun" style="--renk:linear-gradient(160deg,#8b5cf6,#d946ef);--vurgu:#8b5cf6">
+      <div class="gorsel"><img src="img/calisma2.png" alt="Meşelik Çalışma ekranı: son 7 günün ders ders çalışma grafiği" width="560" height="1118" loading="lazy"></div>
+      <div class="metin">
+        <span class="ust">Çalışma</span>
+        <h3>Odaklan, ilerlemeni gör</h3>
+        <p>Pomodoro sayacıyla çalış, neye ne kadar emek verdiğini gör.</p>
+        <ul>
+          <li>Odak sayacı, günlük hedef halkası ve seri</li>
+          <li>Kendi konularını ekle: makale okuma, İngilizce kelime…</li>
+          <li>Son 7 gün ders ders renkli grafik ve gün sonu raporu</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band saat" aria-labelledby="st-baslik">
+  <div class="wrap gorun">
+    <img src="img/saat.jpg" alt="Apple Watch'ta Meşelik: sıradaki ders" width="416" height="496" loading="lazy">
+    <div class="metin">
+      <span class="etiket">iPad ve Apple Watch</span>
+      <h2 id="st-baslik">Bileğinde de yanında</h2>
+      <p>Sıradaki dersini saatinden gör, yoklamanı oradan işaretle. Ana ekran araçları, kilit ekranı araçları ve canlı etkinliklerle telefonu açmadan bile her şey önünde.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band gizli" id="gizlilik" aria-labelledby="gz-baslik">
+  <div class="wrap gorun">
+    <h2 id="gz-baslik">Verilerin senin telefonunda kalır</h2>
+    <dl>
+      <div><dt>🔒 Sunucu yok</dt><dd>Meşelik'in kendi sunucusu yok. Derslerin, notların ve kayıtların yalnız senin cihazında.</dd></div>
+      <div><dt>🙈 Reklam ve takip yok</dt><dd>Uygulamada reklam, analiz ya da takip aracı bulunmaz.</dd></div>
+      <div><dt>🔑 Şifren cihazında</dt><dd>Öğrenci numaran ve şifren yalnız iPhone'unun Anahtar Zinciri'nde saklanır, istediğin an silebilirsin. <a href="gizlilik.html">Gizlilik politikası</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band hakkinda" id="hakkinda" aria-labelledby="hk-baslik">
+  <div class="wrap gorun">
+    <img class="yaprak" src="img/ikon.png" alt="Meşelik uygulama ikonu" width="160" height="160" loading="lazy">
+    <div class="metin">
+      <h2 id="hk-baslik">Bir öğrenciden, öğrencilere</h2>
+      <p>Meşelik, Eskişehir Osmangazi Üniversitesi Metalurji ve Malzeme Mühendisliği öğrencisi Melih Kenar tarafından, ESOGÜ öğrencilerinin kampüs hayatını kolaylaştırmak için kendi imkânlarıyla geliştirildi.</p>
+      <p>Üniversitenin resmî uygulaması değildir; tamamen bağımsız ve ücretsizdir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sorular" id="sorular" aria-labelledby="sr-baslik">
+  <div class="wrap">
+    <h2 id="sr-baslik">Sık sorulanlar</h2>
+    <div>
+      <details><summary>Meşelik ücretli mi?</summary><p>Hayır. Tamamen ücretsiz; reklam ya da uygulama içi satın alma yok.</p></details>
+      <details><summary>OBS şifrem güvende mi?</summary><p>Şifren yalnız iPhone'unun şifreli Anahtar Zinciri'nde saklanır ve yalnız okulun kendi sitesine girerken kullanılır; hiçbir sunucuya gönderilmez. Güvenlik kodunu her zaman sen yazarsın. Kart ve Ödemeler bölümünden kayıtlı şifreleri tek dokunuşla silebilirsin.</p></details>
+      <details><summary>Hangi iPhone'larda çalışır?</summary><p>iOS 26 ve üzeri yüklü iPhone'larda, iPad'lerde ve Apple Watch'ta çalışır.</p></details>
+      <details><summary>ESOGÜ'lü değilim, kullanabilir miyim?</summary><p>Ders programı, yoklama, notlar ve çalışma sayacı herkes için çalışır. OBS, ESUZEM, yemekhane ve kart bölümleri ESOGÜ'ye özeldir.</p></details>
+      <details><summary>Bir hata buldum ya da önerim var.</summary><p>Çok sevinirim! <a href="mailto:melihkenar13@gmail.com">melihkenar13@gmail.com</a> adresine yazabilirsin; iPhone modelini ve sorunu kısaca eklemen yeterli.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band son" aria-labelledby="sn-baslik">
+  <div class="wrap gorun">
+    <img src="img/ikon.png" alt="" width="96" height="96" loading="lazy">
+    <h2 id="sn-baslik">Dönemi Meşelik'le planla</h2>
+    <p>Ücretsiz indir, OBS'den aktar, birkaç saniyede hazır.</p>
+    <a class="indir" href="https://apps.apple.com/tr/app/me%C5%9Felik/id6837417999">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.67zM14.1 5.85c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+      <span><small>App Store'dan</small><b>Hemen indir</b></span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Melih Kenar · Meşelik, ESOGÜ'nün resmî uygulaması değildir.</span>
+    <span><a href="gizlilik.html">Gizlilik politikası</a> · <a href="mailto:melihkenar13@gmail.com">İletişim</a> · Hava verisi: Open-Meteo.com</span>
+  </div>
+</footer>
+
+<script>
+// Kaydırdıkça yumuşak beliriş
+const gozcu = new IntersectionObserver(g => g.forEach(e => { if (e.isIntersecting) { e.target.classList.add('acik'); gozcu.unobserve(e.target) } }), { threshold: .12 });
+document.querySelectorAll('.gorun').forEach(el => gozcu.observe(el));
+</script>
+</body>
+</html>
